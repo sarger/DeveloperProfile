@@ -1,139 +1,392 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Developer Portfolio</title>
-<style>
-  /* ====== Basic Reset ====== */
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
-  body { background-color:#fdfdfd; color:#111; line-height:1.6; transition: background 0.3s, color 0.3s; }
-  a { text-decoration:none; color:inherit; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriel Mthuli Developer Developer Portfolio from South Africa</title>
+  <script>
+    // Break the email into parts
+    const user = "info";
+    const domain = "example";
+    const tld = "com";
 
-  /* ====== Dark Mode ====== */
-  body.dark { background-color:#121212; color:#eee; }
-  body.dark header { background:#1e1e1e; border-color:#333; }
-  body.dark header h1 { color:#eee; }
-  body.dark nav a { color:#eee; }
-  body.dark nav a:hover { color:#0d6efd; }
-  body.dark .hero p, body.dark .work-history .company-card p,
-  body.dark .skills-overview .skills-list span,
-  body.dark .skills-badges span,
-  body.dark .about p,
-  body.dark .contact p { color:#ccc; }
-  body.dark .company-card { background:#1e1e1e; border-color:#333; }
-  body.dark .skills-badges span,
-  body.dark .skills-list span { background:#0d6efd22; color:#0d6efd; }
-  body.dark .about a,
-  body.dark .hero button { background-color:#0d6efd; color:#fff; }
-  body.dark .about a:hover,
-  body.dark .hero button:hover { background-color:#084298; }
+    // Reconstruct and insert the email
+    const email = `${user}@${domain}.${tld}`;
+    const emailLink = `<a href="mailto:${email}">${email}</a>`;
+    document.getElementById("email").innerHTML = emailLink;
+  </script>
+  <style>
+    /* ====== Basic Reset ====== */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+    body { background-color:#fdfdfd; color:#111; line-height:1.6; transition: background 0.3s, color 0.3s; }
+    a { text-decoration:none; color:inherit; }
 
-  /* ====== Header ====== */
-  header {
-    position: sticky;
-    top: 0;
-    background: #fff;
-    border-bottom: 1px solid #eee;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem 2rem;
-    z-index: 1000;
-    transition: background 0.3s, border-color 0.3s;
-  }
-  header h1 { font-size:1.5rem; font-weight:bold; color:#111; transition: color 0.3s; }
-  nav a { margin-left:1.5rem; font-weight:500; transition: color 0.3s; }
-  nav a:hover { color:#0d6efd; }
+    /* ====== Dark Mode ====== */
+    body.dark { background-color:#121212; color:#eee; }
+    body.dark header { background:#1e1e1e; border-color:#333; }
+    body.dark header h1 { color:#eee; }
+    body.dark nav a { color:#eee; }
+    body.dark nav a:hover { color:#0d6efd; }
+    body.dark .hero p, body.dark .work-history .company-card p,
+    body.dark .skills-overview .skills-list span,
+    body.dark .skills-badges span,
+    body.dark .about p,
+    body.dark .contact p { color:#ccc; }
+    body.dark .company-card { background:#1e1e1e; border-color:#333; }
+    body.dark .skills-badges span,
+    body.dark .skills-list span { background:#0d6efd22; color:#0d6efd; }
+    body.dark .about a,
+    body.dark .hero button { background-color:#0d6efd; color:#fff; }
+    body.dark .about a:hover,
+    body.dark .hero button:hover { background-color:#084298; }
 
-  /* Dark Mode Toggle Button */
-  .dark-mode-toggle {
-    position: fixed;
-    top: 1rem;
-    right: 1rem;
-    cursor:pointer;
-    padding:0.25rem 0.5rem;
-    border-radius:4px;
-    border:1px solid #0d6efd;
-    color:#0d6efd;
-    font-weight:500;
-    background: #fff;
-    transition: background 0.3s, color 0.3s;
-    z-index: 2000;
-  }
-  .dark-mode-toggle:hover { background:#0d6efd; color:#fff; }
-  body.dark .dark-mode-toggle { background:#1e1e1e; border-color:#0d6efd; color:#0d6efd; }
+    /* ====== Header ====== */
+    header {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      z-index: 1000;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    header h1 { font-size:1.5rem; font-weight:bold; color:#111; transition: color 0.3s; }
+    nav a { margin-left:1.5rem; font-weight:500; transition: color 0.3s; }
+    nav a:hover { color:#0d6efd; }
 
-  /* ====== Hero Section ====== */
-  .hero { text-align:center; padding:6rem 2rem 4rem; opacity:0; transform:translateY(20px); transition: opacity 1s, transform 1s; }
-  .hero h2 { font-size:2rem; margin-bottom:1rem; }
-  .hero p { font-size:1.2rem; margin-bottom:2rem; color:#555; transition: color 0.3s; }
-  .hero button { padding:0.75rem 1.5rem; font-size:1rem; border:none; border-radius:4px; background-color:#0d6efd; color:#fff; cursor:pointer; transition: background 0.3s, color 0.3s; }
-  .hero button:hover { background-color:#084298; }
+    /* ====== Hero Section ====== */
+    .hero { text-align:center; padding:6rem 2rem 4rem; }
+    .hero h2 { font-size:2rem; margin-bottom:1rem; }
+    .hero p { font-size:1.2rem; margin-bottom:2rem; color:#555; transition: color 0.3s; }
+    .hero button { padding:0.75rem 1.5rem; font-size:1rem; border:none; border-radius:4px; background-color:#0d6efd; color:#fff; cursor:pointer; transition: background 0.3s, color 0.3s; }
+    .hero button:hover { background-color:#084298; }
 
-  /* ====== Work History ====== */
-  .work-history { max-width:900px; margin:0 auto; padding:4rem 2rem; }
-  .work-history h2 { font-size:1.8rem; text-align:center; margin-bottom:3rem; opacity:0; transform:translateY(20px); transition: opacity 1s, transform 1s; }
-  .timeline { position: relative; margin-left: 1rem; }
-  .timeline::before { content: ''; position: absolute; left: 15px; top:0; bottom:0; width:2px; background:#0d6efd20; }
-  .company-card {
-    background:#fff;
-    border:1px solid #eee;
-    border-radius:8px;
-    padding:1.5rem 1rem 1.5rem 3rem;
-    margin-bottom:2rem;
-    position: relative;
-    transition: transform 0.3s, box-shadow 0.3s, background 0.3s, border-color 0.3s, opacity 1s, transform 1s;
-    opacity:0; transform:translateY(20px);
-  }
-  .company-card:hover { transform: translateY(-5px); box-shadow:0 5px 15px rgba(0,0,0,0.1); }
-  .company-card h3 { font-size:1.3rem; margin-bottom:0.5rem; color:#0d6efd; }
-  .company-card span { display:block; font-size:0.9rem; color:#888; margin-bottom:1rem; }
-  .company-card p { margin-bottom:1rem; color:#555; transition: color 0.3s; }
-  .skills-badges { display:flex; flex-wrap:wrap; gap:0.5rem; }
-  .skills-badges span { background:#0d6efd10; color:#0d6efd; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem; font-weight:500; transition: background 0.3s; }
-  .skills-badges span:hover { background:#0d6efd30; }
-  .company-card::before { content:''; position:absolute; left:-1.1rem; top:1.5rem; width:15px; height:15px; background:#0d6efd; border-radius:50%; }
+    /* ====== Work History ====== */
+    .work-history { max-width:900px; margin:0 auto; padding:4rem 2rem; }
+    .work-history h2 { font-size:1.8rem; text-align:center; margin-bottom:3rem; }
+    .timeline { position: relative; margin-left: 1rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top:0;
+      bottom:0;
+      width:2px;
+      background:#0d6efd20;
+    }
 
-  /* ====== Skills Overview ====== */
-  .skills-overview { max-width:900px; margin:0 auto; padding:4rem 2rem; text-align:center; opacity:0; transform:translateY(20px); transition: opacity 1s, transform 1s; }
-  .skills-overview h2 { font-size:1.8rem; margin-bottom:2rem; }
-  .skills-list { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
-  .skills-list span { background:#0d6efd10; color:#0d6efd; padding:0.5rem 1rem; border-radius:4px; font-weight:500; transition: background 0.3s; }
-  .skills-list span:hover { background:#0d6efd30; }
+    .company-card {
+      background:#fff;
+      border:1px solid #eee;
+      border-radius:8px;
+      padding:1.5rem 1rem 1.5rem 3rem;
+      margin-bottom:2rem;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s, background 0.3s, border-color 0.3s;
+    }
+    .company-card:hover { transform: translateY(-5px); box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+    .company-card h3 { font-size:1.3rem; margin-bottom:0.5rem; color:#0d6efd; }
+    .company-card span { display:block; font-size:0.9rem; color:#888; margin-bottom:1rem; }
+    .company-card p { margin-bottom:1rem; color:#555; transition: color 0.3s; }
+    .skills-badges { display:flex; flex-wrap:wrap; gap:0.5rem; }
+    .skills-badges span { background:#0d6efd10; color:#0d6efd; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem; font-weight:500; transition: background 0.3s; }
+    .skills-badges span:hover { background:#0d6efd30; }
 
-  /* ====== About Section ====== */
-  .about { max-width:700px; margin:0 auto; padding:4rem 2rem; text-align:center; opacity:0; transform:translateY(20px); transition: opacity 1s, transform 1s; }
-  .about h2 { font-size:1.8rem; margin-bottom:1.5rem; }
-  .about p { color:#555; margin-bottom:1.5rem; transition: color 0.3s; }
-  .about a { display:inline-block; padding:0.75rem 1.5rem; background-color:#0d6efd; color:#fff; border-radius:4px; transition: background 0.3s, color 0.3s; }
-  .about a:hover { background-color:#084298; }
+    .company-card::before {
+      content:'';
+      position:absolute;
+      left:-1.1rem;
+      top:1.5rem;
+      width:15px;
+      height:15px;
+      background:#0d6efd;
+      border-radius:50%;
+    }
 
-  /* ====== Contact Section ====== */
-  .contact { max-width:700px; margin:0 auto 4rem; padding:2rem; text-align:center; opacity:0; transform:translateY(20px); transition: opacity 1s, transform 1s; }
-  .contact h2 { font-size:1.8rem; margin-bottom:1.5rem; }
-  .contact p { margin-bottom:1rem; color:#555; transition: color 0.3s; }
-  .contact a { margin:0 0.5rem; color:#0d6efd; font-weight:500; transition: color 0.3s; }
-  .contact a:hover { color:#084298; }
+    /* ====== Skills Overview ====== */
+    .skills-overview { max-width:900px; margin:0 auto; padding:4rem 2rem; text-align:center; }
+    .skills-overview h2 { font-size:1.8rem; margin-bottom:2rem; }
+    .skills-list { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
+    .skills-list span { background:#0d6efd10; color:#0d6efd; padding:0.5rem 1rem; border-radius:4px; font-weight:500; transition: background 0.3s; }
+    .skills-list span:hover { background:#0d6efd30; }
 
-  /* ====== Responsive ====== */
-  @media (max-width:768px) {
-    header { flex-direction: column; gap:0.5rem; }
-    .company-card { padding-left:2rem; }
-    .timeline::before { left:10px; }
-    .company-card::before { left:-0.9rem; }
-  }
+    /* ====== About Section ====== */
+    .about { max-width:700px; margin:0 auto; padding:4rem 2rem; text-align:center; }
+    .about h2 { font-size:1.8rem; margin-bottom:1.5rem; }
+    .about p { color:#555; margin-bottom:1.5rem; transition: color 0.3s; }
+    .about a { display:inline-block; padding:0.75rem 1.5rem; background-color:#0d6efd; color:#fff; border-radius:4px; transition: background 0.3s, color 0.3s; }
+    .about a:hover { background-color:#084298; }
 
-</style>
+    /* ====== Contact Section ====== */
+    .contact { max-width:700px; margin:0 auto 4rem; padding:2rem; text-align:center; }
+    .contact h2 { font-size:1.8rem; margin-bottom:1.5rem; }
+    .contact p { margin-bottom:1rem; color:#555; transition: color 0.3s; }
+    .contact a { margin:0 0.5rem; color:#0d6efd; font-weight:500; transition: color 0.3s; }
+    .contact a:hover { color:#084298; }
+
+    /* ====== Dark Mode Button ====== */
+    .dark-mode-toggle {
+      cursor:pointer;
+      padding:0.25rem 0.5rem;
+      border-radius:4px;
+      border:1px solid #0d6efd;
+      color:#0d6efd;
+      font-weight:500;
+      transition: background 0.3s, color 0.3s;
+    }
+    .dark-mode-toggle:hover { background:#0d6efd; color:#fff; }
+
+    /* ====== Responsive ====== */
+    @media (max-width:768px) {
+      header { flex-direction: column; gap:0.5rem; }
+      .company-card { padding-left:2rem; }
+      .timeline::before { left:10px; }
+      .company-card::before { left:-0.9rem; }
+    }
+  </style>
 </head>
 <body>
 
-<!-- Dark Mode Toggle -->
-<button class="dark-mode-toggle" onclick="document.body.classList.toggle('dark')">Toggle Dark Mode</button>
+  <!-- Header -->
+  <header>
+    <h1>Gabriel Mthuli</h1>
+    <div>
+      <nav>
+        <a href="#work-history">Work History</a>
+        <a href="#skills-overview">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+		 <button class="dark-mode-toggle" onclick="document.body.classList.toggle('dark')">Dark Mode</button>
+      </nav>
+     
+    </div>
+  </header>
 
-<!-- Header -->
-<header>
-  <h1>John Doe</h1>
-  <nav>
-    <a href="#work-history">Work History</a>
-    <a href="#skills-overview">
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Full-Stack .Net Senior Developer</h2>
+    <p>Building clean, scalable, and functional web applications.</p>
+    <button onclick="document.getElementById('work-history').scrollIntoView({ behavior: 'smooth' });">
+      View Work History
+    </button>
+  </section>
+
+  <!-- Work History -->
+  <section id="work-history" class="work-history">
+    <h2>Work History</h2>
+    <div class="timeline">
+
+      <!-- Company 1 -->
+      <div class="company-card">
+        <h3>E4 Strategic.</h3>
+        <span>Senior Developer | November 2020 – Present</span>
+        <p>Developed internal web applications, Software maintainance, Bug fixes and integrating with other systems </p>
+        <div class="skills-badges">
+          <span>C#</span>
+          <span>ASP.NET MVC</span>
+          <span>SQL</span>
+          <span>HTML</span>
+		  <span>JavaScript</span>
+		  <span>JQuery</span>
+		  <span>Web APi</span>
+		  <span>Restfull Services</span> 
+		  <span>Windows Services</span>
+		  <span>XML</span>
+		  <span>AJAX</span>
+		  <span>JSON</span>
+        </div>
+      </div>
+
+      <!-- Company 2 -->
+      <div class="company-card">
+        <h3>The SPAR Group Ltd</h3>
+        <span>Senior .Net Developer | October 2016 – November 2020 (4 years 2 months)</span>
+        <p>Developed internal web applications, processes batch files, creating and maintainance of APIs.</p>
+        <div class="skills-badges">
+         <span>C#</span>
+          <span>ASP.NET MVC</span>
+          <span>SQL</span>
+          <span>HTML</span>
+		  <span>JavaScript</span>
+		  <span>JQuery</span>
+		  <span>Web APi</span>
+		  <span>Knockoutjs,</span> 
+		  <span>Signalr,</span> 
+		  <span>Dapper</span> 
+		  <span>Selenium</span>
+		  <span>AJAX</span>
+		  <span>JSON</span>
+        </div>
+      </div>
+
+      <!-- Company 3 -->
+      <div class="company-card">
+        <h3>Nihilent Technologies</h3>
+        <span>Senior System Analyst | July 2016 - October 2016 (4 months)</span>
+        <p>Responsible for data maintainance</p>
+        <div class="skills-badges">
+          <span>SQL</span>
+          <span>CSV</span>
+        </div>
+      </div>
+	  
+	 <!-- Company 4 -->
+      <div class="company-card">
+        <h3>Club Tech</h3>
+        <span>Software Developer | April 2014 - June 2016 (2 years 3 months)</span>
+        <p>Developing internal web applications and reports</p>
+        <div class="skills-badges">
+          <span>C#</span>
+          <span>ASP.NET MVC4</span>
+		   <span>Linq Entity</span>
+		    <span>Jquery</span>
+			 <span>ASP.NET MVC4</span>
+			  <span>SQL</span>
+			   <span>Restfull Services</span>
+			    <span>Ajax</span>
+				 <span>Javascript</span>
+				  <span>HTML</span>
+				  <span>CSS</span>
+				  <span>Devexpress Reporting</span>
+				  <span>Devexpress MVC</span>
+				  <span>JSON</span>
+				  
+        </div>
+      </div>
+	  
+	  	 <!-- Company 4 -->
+      <div class="company-card">
+        <h3>Nedbank/NedGroupLife</h3>
+        <span>IT Developer | October 2010 - April 2014 (3 years 7 months)</span>
+        <p>Developing reports</p>
+        <div class="skills-badges">
+          <span>VB.net</span>
+          <span>C#</span>
+		  <span>XML</span>
+          <span>XSL/T</span>
+          <span>Webservices</span>
+		  <span>JSON</span>
+          <span>DevExpress</span>
+		  <span>Mapper</span>
+        </div>
+      </div>
+	  
+	  <!-- Company 4 -->
+      <div class="company-card">
+        <h3>Nedbank/NedGroupLife</h3>
+        <span>IT Developer | October 2010 - April 2014 (3 years 7 months)</span>
+        <p>Developing reports</p>
+        <div class="skills-badges">
+          <span>VB.net</span>
+          <span>C#</span>
+		  <span>XML</span>
+          <span>XSL/T</span>
+          <span>Webservices</span>
+		  <span>JSON</span>
+          <span>DevExpress</span>
+		  <span>Mapper</span>
+        </div>
+      </div>
+	  
+	  
+	  	  <!-- Company 4 -->
+      <div class="company-card">
+        <h3>National Research Foundation</h3>
+        <span>IT Technician | May 2009 - May 2010 (1 year 1 month)</span>
+        <p>My first job i was working as an IT techncian</p>
+        <div class="skills-badges">
+          <span>Installing softwares</span>
+          <span>Fixing hardwares</span>
+		  <span>Hardware maintainance</span>
+          <span>Fixing and installing Printers</span>
+          <span>Cabling</span>
+		  <span>NetWorking</span>
+        </div>
+      </div>
+	  
+      <!-- Add more company cards for remaining companies -->
+    </div>
+  </section>
+
+  <!-- Skills Overview -->
+  <section id="skills-overview" class="skills-overview">
+    <h2>Skills Overview</h2>
+    <div class="skills-list">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>C#</span>
+      <span>ASP.NET MVC</span>
+      <span>SQL</span>
+	  <span>LINQ</span>
+	  <span>XML</span>
+	  <span>JQuery</span>
+	  <span>VB.NET</span>
+	  <span>KnockoutJS</span>
+	  <span>DevExpress</span>
+	  <span>Stimulsoft</span>
+      <span>XtraReports</span>
+	  <span>Xero intergration</span>
+	  <span>Hubspot intergration</span>
+	  <span>GIT HUB</span>
+	  <span>Dapper</span>
+	  <span>MySQL</span>
+	  <span>SignalR</span>
+	  <span>Selenium</span>
+	  <span>CSS</span>
+	  <span>JSON</span>
+    </div>
+  </section>
+  
+    <!-- Skills Overview -->
+  <section id="skills-overview" class="skills-overview">
+    <h2>Software Development Expertise</h2>
+    <div class="skills-list">
+      <span>Dashboarding</span>
+	  <span>Reports</span>
+      <span>CRM Software</span>
+      <span>API Integration & Development</span>
+      <span>Frontend Web Applications</span>
+      <span>Backend Services</span>
+	  <span>Desktop Applications</span>
+	  <span>Database Design & Management</span>
+      <span>Console Applications</span> 
+	  <span>Application Migration</span> 
+	  <span>Application Support</span> 
+    </div>
+  </section>
+  
+    <!-- Hero -->
+  <section class="hero" id="education">
+    <h2>University of Kwazulu Natal</h2>
+    <p>Bsc information Techology</p>
+   <div>
+      <a>Information Systems</a>
+      <a>Computer Science</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>My name is Gabriel Mthuli I’m a developer based in South Africa,
+my focuse is on building clean, functional web applications and continuously learning 
+new technologies to solve real-world problems.</p>
+    <a href="https://www.linkedin.com/in/mnelisi-mthuli-0a230278">Download Resume</a>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>Email: <span id="email"></span></p>
+	<p>Whatsapp: <span id="whatsapp">+27 66 045 3246 </span></p>
+    <div>
+       <a href="https://www.linkedin.com/in/mnelisi-mthuli-0a230278">LinkedIn</a>
+    </div>
+  </section>
+
+</body>
+</html>
