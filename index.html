@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Portfolio</title>
+<style>
+  /* ====== Basic Reset ====== */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+  body { background-color:#fdfdfd; color:#111; line-height:1.6; transition: background 0.3s, color 0.3s; }
+  a { text-decoration:none; color:inherit; }
+
+  /* ====== Dark Mode ====== */
+  body.dark { background-color:#121212; color:#eee; }
+  body.dark header { background:#1e1e1e; border-color:#333; }
+  body.dark header h1 { color:#eee; }
+  body.dark nav a { color:#eee; }
+  body.dark nav a:hover { color:#0d6efd; }
+  body.dark .hero p, body.dark .work-history .company-card p,
+  body.dark .skills-overview .skills-list span,
+  body.dark .skills-badges span,
+  body.dark .about p,
+  body.dark .contact p { color:#ccc; }
+  body.dark .company-card { background:#1e1e1e; border-color:#333; }
+  body.dark .skills-badges span,
+  body.dark .skills-list span { background:#0d6efd22; color:#0d6efd; }
+  body.dark .about a,
+  body.dark .hero button { background-color:#0d6efd; color:#fff; }
+  body.dark .about a:hover,
+  body.dark .hero button:hover { background-color:#084298; }
+
+  /* ====== Header ====== */
+  header {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    z-index: 1000;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  header h1 { font-size:1.5rem; font-weight:bold; color:#111; transition: color 0.3s; }
+  nav a { margin-left:1.5rem; font-weight:500; transition: color 0.3s; }
+  nav a:hover { color:#0d6efd; }
+
+  /* Dark Mode Toggle Button */
+  .dark-mode-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    cursor:pointer;
+    padding:0.25rem 0.5rem;
+    border-radius:4px;
+    border:1px solid #0d6efd;
+    color:#0d6efd;
+    font-weight:500;
+    background: #fff;
+    transition: background 0.3s, color 0.3s;
+    z-index: 2000;
+  }
+  .dark-mode-toggle:hover { background:#0d6efd; color:#fff; }
+  body.dark .dark-mode-toggle { background:#1e1e1e; border-color:#0d6efd; color:#0d6efd; }
+
+  /* ====== Hero Section ====== */
+  .hero { text-align:center; padding:6rem 2rem 4rem; opacity:0; transform:translateY(20px); transition: opacity 1s, transform 1s; }
+  .hero h2 { font-size:2rem; margin-bottom:1rem; }
+  .hero p { font-size:1.2rem; margin-bottom:2rem; color:#555; transition: color 0.3s; }
+  .hero button { padding:0.75rem 1.5rem; font-size:1rem; border:none; border-radius:4px; background-color:#0d6efd; color:#fff; cursor:pointer; transition: background 0.3s, color 0.3s; }
+  .hero button:hover { background-color:#084298; }
+
+  /* ====== Work History ====== */
+  .work-history { max-width:900px; margin:0 auto; padding:4rem 2rem; }
+  .work-history h2 { font-size:1.8rem; text-align:center; margin-bottom:3rem; opacity:0; transform:translateY(20px); transition: opacity 1s, transform 1s; }
+  .timeline { position: relative; margin-left: 1rem; }
+  .timeline::before { content: ''; position: absolute; left: 15px; top:0; bottom:0; width:2px; background:#0d6efd20; }
+  .company-card {
+    background:#fff;
+    border:1px solid #eee;
+    border-radius:8px;
+    padding:1.5rem 1rem 1.5rem 3rem;
+    margin-bottom:2rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s, border-color 0.3s, opacity 1s, transform 1s;
+    opacity:0; transform:translateY(20px);
+  }
+  .company-card:hover { transform: translateY(-5px); box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+  .company-card h3 { font-size:1.3rem; margin-bottom:0.5rem; color:#0d6efd; }
+  .company-card span { display:block; font-size:0.9rem; color:#888; margin-bottom:1rem; }
+  .company-card p { margin-bottom:1rem; color:#555; transition: color 0.3s; }
+  .skills-badges { display:flex; flex-wrap:wrap; gap:0.5rem; }
+  .skills-badges span { background:#0d6efd10; color:#0d6efd; padding:0.25rem 0.5rem; border-radius:4px; font-size:0.85rem; font-weight:500; transition: background 0.3s; }
+  .skills-badges span:hover { background:#0d6efd30; }
+  .company-card::before { content:''; position:absolute; left:-1.1rem; top:1.5rem; width:15px; height:15px; background:#0d6efd; border-radius:50%; }
+
+  /* ====== Skills Overview ====== */
+  .skills-overview { max-width:900px; margin:0 auto; padding:4rem 2rem; text-align:center; opacity:0; transform:translateY(20px); transition: opacity 1s, transform 1s; }
+  .skills-overview h2 { font-size:1.8rem; margin-bottom:2rem; }
+  .skills-list { display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
+  .skills-list span { background:#0d6efd10; color:#0d6efd; padding:0.5rem 1rem; border-radius:4px; font-weight:500; transition: background 0.3s; }
+  .skills-list span:hover { background:#0d6efd30; }
+
+  /* ====== About Section ====== */
+  .about { max-width:700px; margin:0 auto; padding:4rem 2rem; text-align:center; opacity:0; transform:translateY(20px); transition: opacity 1s, transform 1s; }
+  .about h2 { font-size:1.8rem; margin-bottom:1.5rem; }
+  .about p { color:#555; margin-bottom:1.5rem; transition: color 0.3s; }
+  .about a { display:inline-block; padding:0.75rem 1.5rem; background-color:#0d6efd; color:#fff; border-radius:4px; transition: background 0.3s, color 0.3s; }
+  .about a:hover { background-color:#084298; }
+
+  /* ====== Contact Section ====== */
+  .contact { max-width:700px; margin:0 auto 4rem; padding:2rem; text-align:center; opacity:0; transform:translateY(20px); transition: opacity 1s, transform 1s; }
+  .contact h2 { font-size:1.8rem; margin-bottom:1.5rem; }
+  .contact p { margin-bottom:1rem; color:#555; transition: color 0.3s; }
+  .contact a { margin:0 0.5rem; color:#0d6efd; font-weight:500; transition: color 0.3s; }
+  .contact a:hover { color:#084298; }
+
+  /* ====== Responsive ====== */
+  @media (max-width:768px) {
+    header { flex-direction: column; gap:0.5rem; }
+    .company-card { padding-left:2rem; }
+    .timeline::before { left:10px; }
+    .company-card::before { left:-0.9rem; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Dark Mode Toggle -->
+<button class="dark-mode-toggle" onclick="document.body.classList.toggle('dark')">Toggle Dark Mode</button>
+
+<!-- Header -->
+<header>
+  <h1>John Doe</h1>
+  <nav>
+    <a href="#work-history">Work History</a>
+    <a href="#skills-overview">
